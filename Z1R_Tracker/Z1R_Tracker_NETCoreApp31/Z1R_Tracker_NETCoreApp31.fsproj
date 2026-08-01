@@ -1,12 +1,13 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <TargetFramework>netcoreapp3.1</TargetFramework>
+    <TargetFramework>net8.0</TargetFramework>
   </PropertyGroup>
 
   <ItemGroup>
     <Compile Include="..\Z1R_Tracker\OverworldData.fs" />
     <Compile Include="..\Z1R_Tracker\DungeonData.fs" />
+    <Compile Include="..\Z1R_Tracker\TrackerModelOptions.fs" />
     <Compile Include="..\Z1R_Tracker\OverworldRouting.fs" />
     <Compile Include="..\Z1R_Tracker\TrackerModel.fs" />
   </ItemGroup>
