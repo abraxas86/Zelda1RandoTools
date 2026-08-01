@@ -163,10 +163,10 @@ type MyWindow() as this =
             for b in triforcesLettered do
                 b.Opacity <- 0.
         turnHideDungeonNumbersOff()
-        let row1boxes = Array.init 3 (fun _ -> new TrackerModel.Box())
+        let row1boxes = Array.init 3 (fun _ -> new TrackerModel.Box(TrackerModel.StairKind.Never, TrackerModel.BoxOwner.None))
         for i = 0 to 2 do
             Graphics.gridAdd(hsGrid, Views.MakeBoxItem(cm, row1boxes.[i]), i, 1)
-            Graphics.gridAdd(hsGrid, Views.MakeBoxItem(cm, new TrackerModel.Box()), i, 2)
+            Graphics.gridAdd(hsGrid, Views.MakeBoxItem(cm, new TrackerModel.Box(TrackerModel.StairKind.Never, TrackerModel.BoxOwner.None)), i, 2)
         let turnHeartShuffleOn() = for b in row1boxes do b.Set(-1, TrackerModel.PlayerHas.NO)
         let turnHeartShuffleOff() = for b in row1boxes do b.Set(14, TrackerModel.PlayerHas.NO)
         turnHeartShuffleOn()
@@ -198,10 +198,10 @@ type MyWindow() as this =
         let mutable settingsWereSuccessfullyRead = false
         this.Closed.Add(fun _ ->  // still does not handle 'rude' shutdown, like if they close the console window
             if settingsWereSuccessfullyRead then      // don't overwrite an unreadable file, the user may have been intentionally hand-editing it and needs feedback
-                TrackerModel.Options.writeSettings()  // save any settings changes they made before closing the startup window
+                TrackerModelOptions.writeSettings()  // save any settings changes they made before closing the startup window
             )
         HotKeys.PopulateHotKeyTables()
-        TrackerModel.Options.readSettings()
+        TrackerModelOptions.readSettings()
         settingsWereSuccessfullyRead <- true
         let options = OptionsMenu.makeOptionsCanvas(false)
         stackPanel.Children.Add(options) |> ignore
@@ -228,7 +228,7 @@ type MyWindow() as this =
                     Async.Start (async {
                         do! Async.Sleep(10) // get off UI thread so UI will update
                         do! Async.SwitchToContext ctxt
-                        TrackerModel.Options.writeSettings()
+                        TrackerModelOptions.writeSettings()
                         printfn "you pressed start after selecting %d" i
                         this.Background <- Brushes.Black
                         let heartShuffle = hscb.IsChecked.HasValue && hscb.IsChecked.Value
